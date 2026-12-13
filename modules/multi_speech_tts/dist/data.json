@@ -1,1 +1,42 @@
-{"config":{"lazy_lib":{"renderer_src":"https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/renderer.es.js","hydrator_src":"https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/hydrator.es.js","editor_src":"https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/editor.es.js","custom_src":"https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/custom.es.js"}},"data":{"l":[{"id":"3e1bc78c-104f-4f6f-aa87-76a","type":"sample","slug":"sample","data":{"data":"Hello world!","theme":"light","foo":""}}]}}
+{
+    "config": {
+        "lazy_lib": {
+            "renderer_src": "https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/renderer.es.js",
+            "hydrator_src": "https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/hydrator.es.js",
+            "editor_src": "https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/editor.es.js",
+            "custom_src": "https://cdn.jsdelivr.net/gh/[username]/[repo_name]/modules/{*}/dist/custom.es.js"
+        }
+    },
+    "data": {
+        "l": [
+            {
+                "id": "3e1bc78c-104f-4f6f-aa87-76a",
+                "type": "sample",
+                "slug": "sample",
+                "data": {
+                    "data": "Hello world!",
+                    "theme": "light",
+                    "foo": "",
+                    "my": {
+                        "tts": null,
+                        "voices": [],
+                        "cues": [],
+                        "speakers": [],
+                        "mapping": {},
+                        "config": {
+                            "speed": 1.0,
+                            "chunkStrategy": "sentence",
+                            "maxChunkChars": 300,
+                            "maxContextChars": 2000,
+                            "timingMode": "vtt",
+                            "overlapPolicy": "truncate",
+                            "theme": "light",
+                        },
+                        "blob": null,
+                        "busy": false
+                    }
+                }
+            }
+        ]
+    }
+}
