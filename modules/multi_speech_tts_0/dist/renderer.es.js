@@ -18,14 +18,20 @@ var e = async (e) => ({ set: async (t) => ({
   <main class="mx-auto max-w-5xl px-4 py-6 grid gap-6">
 
     <section class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6">
-      <h2 class="font-semibold mb-3">1 · Load dialog VTT</h2>
+      <h2 class="font-semibold mb-3">1 · Load dialog (VTT or JSON)</h2>
       <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-        <input id="${e.f.name("file")}" type="file" accept=".vtt,text/vtt,text/plain"
+        <input id="${e.f.name("file")}" type="file" accept=".vtt,.json,text/vtt,application/json,text/plain"
           class="block w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 p-2 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:text-white dark:file:bg-slate-100 dark:file:text-slate-900 file:px-3 file:py-2" />
-        <button id="${e.f.name("dl-sample")}" type="button"
-          class="shrink-0 rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
-          ⬇ Download sample
-        </button>
+        <div class="flex gap-2 shrink-0">
+          <button id="${e.f.name("dl-sample")}" type="button"
+            class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+            ⬇ Sample VTT
+          </button>
+          <button id="${e.f.name("dl-sample-json")}" type="button"
+            class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+            ⬇ Sample JSON
+          </button>
+        </div>
       </div>
       <div id="${e.f.name("model-status")}" class="mt-3 text-sm text-slate-500 dark:text-slate-400">Model: idle</div>
       <div class="mt-2 h-2 w-full rounded bg-slate-200 dark:bg-slate-800 overflow-hidden">
@@ -41,7 +47,7 @@ var e = async (e) => ({ set: async (t) => ({
             <tr><th class="py-2 pr-4">VTT Speaker</th><th class="py-2 pr-4">Voice</th><th class="py-2">Preview</th></tr>
           </thead>
           <tbody id="${e.f.name("mapping-body")}">
-            <tr><td colspan="3" class="py-3 text-slate-400">Load a VTT to see speakers…</td></tr>
+            <tr><td colspan="3" class="py-3 text-slate-400">Load a VTT or JSON to see speakers…</td></tr>
           </tbody>
         </table>
       </div>
@@ -107,6 +113,8 @@ var e = async (e) => ({ set: async (t) => ({
         <a id="${e.f.name("dl")}" class="hidden rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium hover:bg-slate-100 dark:hover:bg-slate-800" download="dialog.wav">Download WAV</a>
         
         <a id="${e.f.name("dl-vtt")}" class="hidden rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium hover:bg-slate-100 dark:hover:bg-slate-800" download="updated_dialog.vtt">Download VTT</a>
+        
+        <a id="${e.f.name("dl-json")}" class="hidden rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium hover:bg-slate-100 dark:hover:bg-slate-800" download="updated_dialog.json">Download JSON</a>
         
         <span id="${e.f.name("progress")}" class="text-sm text-slate-500 dark:text-slate-400"></span>
       </div>

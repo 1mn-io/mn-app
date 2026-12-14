@@ -10,4 +10,5 @@ export declare function run(tts: any, cues: Cue[], mapping: Record<string, strin
 }, onProgress: (p: number, msg: string) => void): Promise<{
     wav: Blob;
     vtt: string;
+    json: string;
 }>;
