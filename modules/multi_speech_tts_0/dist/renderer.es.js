@@ -1,4 +1,4 @@
-import "./style-Dz9Yc9Ct.js";
+import "./style-LLPb-0uK.js";
 // src/renderer/index.ts
 var e = async (e) => ({ set: async (t) => ({
 	r: `
@@ -7,7 +7,7 @@ var e = async (e) => ({ set: async (t) => ({
     <div class="mx-auto max-w-5xl px-4 py-4 flex items-center justify-between gap-4">
       <div>
         <h1 class="text-lg sm:text-xl font-semibold">Multi-Speech TTS</h1>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">MultiSpeechTTS · runs in your browser</p>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Kokoro-82M · runs in your browser</p>
       </div>
       <button id="${e.f.name("theme-toggle")}" class="rounded-lg border px-3 py-2 text-sm border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme">
         <span class="theme-light">🌙 Dark</span><span class="theme-dark">☀️ Light</span>
@@ -19,8 +19,14 @@ var e = async (e) => ({ set: async (t) => ({
 
     <section class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6">
       <h2 class="font-semibold mb-3">1 · Load dialog VTT</h2>
-      <input id="${e.f.name("file")}" type="file" accept=".vtt,text/vtt,text/plain"
-        class="block w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 p-2 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:text-white dark:file:bg-slate-100 dark:file:text-slate-900 file:px-3 file:py-2" />
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <input id="${e.f.name("file")}" type="file" accept=".vtt,text/vtt,text/plain"
+          class="block w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 p-2 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:text-white dark:file:bg-slate-100 dark:file:text-slate-900 file:px-3 file:py-2" />
+        <button id="${e.f.name("dl-sample")}" type="button"
+          class="shrink-0 rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+          ⬇ Download sample
+        </button>
+      </div>
       <div id="${e.f.name("model-status")}" class="mt-3 text-sm text-slate-500 dark:text-slate-400">Model: idle</div>
       <div class="mt-2 h-2 w-full rounded bg-slate-200 dark:bg-slate-800 overflow-hidden">
         <div id="${e.f.name("model-bar")}" class="h-full w-0 bg-emerald-500 transition-all"></div>
@@ -70,6 +76,7 @@ var e = async (e) => ({ set: async (t) => ({
           <span class="text-sm text-slate-600 dark:text-slate-300">Timing</span>
           <select id="${e.f.name("timing")}" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2">
             <option value="vtt" selected>vtt (respect timestamps)</option>
+            <option value="sequential_chain">Sequence Chain (uses pauses & wpm)</option>
             <option value="sequential">sequential (0.4s gaps)</option>
             <option value="natural">natural (concatenate)</option>
           </select>
@@ -81,6 +88,13 @@ var e = async (e) => ({ set: async (t) => ({
             <option value="allow">allow overlap</option>
           </select>
         </label>
+        <label class="block">
+          <span class="text-sm text-slate-600 dark:text-slate-300">Pause Unit (for Sequence Chain)</span>
+          <select id="${e.f.name("pause-unit")}" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2">
+            <option value="ms" selected>Milliseconds (ms)</option>
+            <option value="sec">Seconds (sec)</option>
+          </select>
+        </label>
       </div>
     </section>
 
@@ -89,7 +103,11 @@ var e = async (e) => ({ set: async (t) => ({
       <div class="flex flex-wrap items-center gap-3">
         <button id="${e.f.name("run")}" disabled
           class="rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white px-4 py-2 font-medium">Generate mix</button>
+        
         <a id="${e.f.name("dl")}" class="hidden rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium hover:bg-slate-100 dark:hover:bg-slate-800" download="dialog.wav">Download WAV</a>
+        
+        <a id="${e.f.name("dl-vtt")}" class="hidden rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium hover:bg-slate-100 dark:hover:bg-slate-800" download="updated_dialog.vtt">Download VTT</a>
+        
         <span id="${e.f.name("progress")}" class="text-sm text-slate-500 dark:text-slate-400"></span>
       </div>
       <div class="mt-3 h-2 w-full rounded bg-slate-200 dark:bg-slate-800 overflow-hidden">

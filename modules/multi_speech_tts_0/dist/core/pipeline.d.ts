@@ -4,6 +4,10 @@ export declare function run(tts: any, cues: Cue[], mapping: Record<string, strin
     chunkStrategy: string;
     maxChunkChars: number;
     maxContextChars: number;
-    timingMode: "vtt" | "sequential" | "natural";
+    timingMode: "vtt" | "sequential" | "natural" | "sequential_chain";
     overlapPolicy: "truncate" | "allow";
-}, onProgress: (p: number, msg: string) => void): Promise<Blob>;
+    pauseUnit: "ms" | "sec";
+}, onProgress: (p: number, msg: string) => void): Promise<{
+    wav: Blob;
+    vtt: string;
+}>;

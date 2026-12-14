@@ -8,4 +8,4 @@ export declare function listVoices(tts: KokoroTTS): {
 }[];
 export declare function synth(tts: KokoroTTS, text: string, voice: string, speed: number): Promise<Float32Array>;
 export declare function chunkText(text: string, strategy: string, max: number): string[];
-export declare function synthCue(tts: KokoroTTS, text: string, voice: string, speed: number, strategy: string, max: number): Promise<Float32Array>;
+export declare function synthCue(tts: KokoroTTS, text: string, voice: string, baseSpeed: number, wpm: number | undefined, strategy: string, max: number): Promise<Float32Array>;
